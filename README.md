@@ -13,26 +13,18 @@ Each feature on its own:
 
 ## Why it exists
 
-Born from real evidence in GitToolBox's own public issue tracker
-(~10.2M downloads, 4.7★ freemium — the largest install base found while
-researching this niche), not assumptions:
-
-- "Extreme slowdown on startup" — the mouse pointer became unresponsive
-  for roughly a minute on a real 35-module repository.
-- IDE freezes tied to the plugin's own rebase/workspace-update hook,
-  reported across multiple releases.
-- A user who had *purchased* the paid tier reporting IntelliJ stuck/hung
-  because of the plugin (2026-02): "Pls fix this problem when you have
-  time. I have purchased your plugin."
+Inline git blame runs on every caret move, so any work it does on the UI
+thread is felt as typing lag, or a freeze on large repositories. This
+plugin shows the author and date at the end of the current line and is
+designed from the ground up to never block the editor.
 
 ## Why built this way
 
 - **Every git operation runs off the EDT, by construction, via a real
   `git` subprocess.** Same `GeneralCommandLine`/process-handler pattern
-  already proven in my React Native Companion (built to
-  fix an analogous "severely impacting IDE performance" complaint) — this
-  is not an optimization bolted onto a design that already blocks, it's
-  the structural starting point.
+  already proven in my React Native Companion. This is not an
+  optimization bolted onto a design that already blocks: it's the
+  structural starting point.
 - **A two-key cache, not a naive "recompute on every keystroke."** A
   cached blame result for a file stays valid as long as (a) the repo's
   current HEAD commit hasn't moved AND (b) the file's own last-modified
